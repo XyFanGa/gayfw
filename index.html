@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瓜域服务器 | 官方网站</title>
+    <style>
+        /* 基础设置 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background-color: #0f172a; 
+            color: #ffffff;
+            min-height: 100vh;
+            /* 修改布局方式，允许往下滑动 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px; /* 上下留出空间 */
+            position: relative;
+        }
+
+        /* 背景动态光晕（固定不动） */
+        .glow-1, .glow-2 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+        }
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(56, 189, 248, 0.4);
+            top: -10%;
+            left: -10%;
+            animation: float1 8s infinite alternate;
+        }
+        .glow-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(168, 85, 247, 0.4);
+            bottom: -20%;
+            right: -10%;
+            animation: float2 10s infinite alternate;
+        }
+
+        @keyframes float1 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        @keyframes float2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        /* 磨砂玻璃主卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 1;
+            margin-bottom: 40px; /* 给下方图片留出间距 */
+        }
+
+        /* 标题 */
+        h1 {
+            font-size: 3.2em;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* IP 地址框 */
+        .ip-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            margin-bottom: 35px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ip-box:hover {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: scale(1.02);
+        }
+
+        .ip-label {
+            font-size: 1em;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        .ip-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+            letter-spacing: 1px;
+        }
+
+        .copy-icon {
+            font-size: 1.1em;
+            color: #94a3b8;
+            margin-left: 5px;
+        }
+
+        /* 介绍文字 */
+        .description {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .description p { margin-bottom: 10px; }
+        .description p:last-child { margin-bottom: 0; }
+
+        /* 配置标签展示 */
+        .hardware-specs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; 
+            gap: 15px;
+            margin-top: 15px;
+            margin-bottom: 35px;
+        }
+
+        .spec-item {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: #7dd3fc;
+            text-align: center;
+        }
+
+        /* 按钮组 */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 通用按钮样式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #38bdf8, #3b82f6);
+            color: white;
+            box-shadow: 0 10px 20px -10px #38bdf8;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -10px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-qq {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb); 
+            color: white;
+            box-shadow: 0 10px 20px -10px #2563eb;
+        }
+
+        .btn-qq:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -10px #2563eb, 0 0 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* 底部提示 */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        /* ================= 新增：启动器截图展示区域 ================= */
+        .screenshot-container {
+            width: 100%;
+            max-width: 650px; /* 和上面的卡片宽度一致 */
+            z-index: 1;
+            text-align: center;
+        }
+
+        .screenshot-title {
+            font-size: 1.4em;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-container img:hover {
+            transform: scale(1.02); /* 鼠标放上去稍微放大一点点 */
+        }
+
+        /* 复制成功的提示框 */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(34, 197, 94, 0.9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 600px) {
+            .glass-card { padding: 30px 20px; }
+            h1 { font-size: 2.5em; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景光晕 -->
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- 1. 主体卡片 -->
+    <div class="glass-card">
+        <h1>瓜域服务器</h1>
+        
+        <!-- IP地址（点击可复制） -->
+        <div class="ip-box" onclick="copyText('xfgfwp.cn', 'IP 已复制到剪贴板！')" title="点击复制IP">
+            <span class="ip-label">服务器 IP:</span>
+            <span class="ip-text">xfgfwp.cn</span>
+            <span class="copy-icon">📋</span>
+        </div>
+
+        <!-- 服务器介绍 -->
+        <div class="description">
+            <p>✨ <b>欢迎来到 瓜域服务器！</b></p>
+            <p>我们致力于为玩家提供最稳定、最流畅的体验，回归最纯粹的游戏快乐，快来加入我们，开启你的冒险吧！</p>
+        </div>
+
+        <!-- 配置与版本信息标签 -->
+        <div class="hardware-specs">
+            <div class="spec-item">🎮 1.21.1 纯生存</div>
+            <div class="spec-item">🧠 十核 i5-13490F</div>
+            <div class="spec-item">⚡ 32GB DDR4 双通道</div>
+        </div>
+
+        <!-- 按钮组 -->
+        <div class="btn-group">
+            <!-- 下载按钮 -->
+            <a href="https://lz.qaiu.top/parser?url=https://qfile.qq.com/q/nF54vhNygK" class="btn btn-download" target="_blank">
+                ⬇️ 立即下载客户端
+            </a>
+
+            <!-- QQ交流群按钮（点击复制） -->
+            <button onclick="copyText('478700589', 'QQ交流群号已复制，快去加群吧！')" class="btn btn-qq">
+                💬 点击复制 QQ 交流群号
+            </button>
+        </div>
+
+        <!-- 底部交流与求助提示 -->
+        <div class="footer">
+            欢迎加入玩家交流群，与大家一同互动游玩！<br>
+            如遇到无法正常进入服务器或下载失败等问题，请在群内咨询。
+        </div>
+    </div>
+
+    <!-- 2. 新增：启动器截图展示 -->
+    <div class="screenshot-container">
+        <div class="screenshot-title">📸 游戏启动器预览</div>
+        <!-- 这里的 launcher.png 对应你文件夹里的图片名字 -->
+        <img src="launcher.png" alt="瓜域服务器启动器截图">
+    </div>
+
+    <!-- 复制成功的提示 -->
+    <div id="toast" class="toast">已复制</div>
+
+    <!-- 复制功能脚本 -->
+    <script>
+        function copyText(textToCopy, message) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const toast = document.getElementById('toast');
+                toast.innerText = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                alert("复制失败，请手动选择复制：" + textToCopy);
+            });
+        }
+    </script>
+
+</body>
+</html>
